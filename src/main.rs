@@ -19,13 +19,13 @@ async fn main() {
     let app = Router::new()
         .route(
             "/users",
-            get(handlers::get_users).post(handlers::create_user),
+            get(api_handlers::get_users).post(api_handlers::create_user),
         )
         .route(
             "/users/:id",
-            get(handlers::get_user)
-                .put(handlers::update_user)
-                .delete(handlers::delete_user),
+            get(api_handlers::get_user)
+                .put(api_handlers::update_user)
+                .delete(api_handlers::delete_user),
         )
         .with_state(pool);
 
